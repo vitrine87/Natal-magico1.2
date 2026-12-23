@@ -1,0 +1,48 @@
+:root{--h:min(.0806vw,.1434vh);--u:min(.0806vw,.1434vh);--by:90vh;--gold:#d9b974}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#030a1c;font-family:"Cormorant Garamond",Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;animation:in 1.6s both}
+header{position:fixed;top:calc(var(--h)*100 + env(safe-area-inset-top,0px));left:0;right:0;text-align:center}
+.eyebrow,.sub{display:flex;justify-content:center;align-items:center;gap:calc(var(--h)*12);white-space:nowrap}
+i{height:1px;width:calc(var(--h)*118);background:linear-gradient(90deg,transparent,var(--gold))}
+i:last-child{transform:scaleX(-1)}
+.eyebrow{color:var(--gold);font-weight:600;font-size:max(10px,var(--h)*14.5);letter-spacing:.14em;animation:up 1s .5s both}
+h1{color:#fbf1dc;font-weight:700;font-size:calc(var(--h)*76);line-height:1.1;letter-spacing:.035em;text-shadow:0 0 18px #e8bd6855,0 3px 12px #000a;animation:up 1.1s .75s both}
+.sub{color:#eed9a6;font-style:italic;font-weight:500;font-size:max(13px,var(--h)*20);animation:up 1s 1s both}
+.sub i{width:calc(var(--h)*108)}
+main button{position:fixed;left:50%;top:var(--by);translate:-50% -50%;width:max(220px,var(--u)*258);height:max(48px,var(--u)*55);border-radius:99px;border:1.5px solid #e9cd8b;background:#060d1fee;color:#fbefd5;font:600 max(14px,var(--u)*17)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.07em;cursor:pointer;box-shadow:0 0 16px #e8bd6866,inset 0 0 12px #e8bd6833;transition:transform .35s,box-shadow .35s;animation:in 1s 2s both}
+main button b{margin-right:.7em;font-size:1.25em}
+main button:hover{transform:translateY(-3px);box-shadow:0 0 30px #f3d28caa,inset 0 0 18px #e8bd6866}
+main button:active{transform:translateY(0);box-shadow:0 0 46px #ffe3a5,inset 0 0 26px #e8bd68aa}
+main button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@keyframes in{from{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media(orientation:portrait){:root{--h:min(.161vw,.13vh);--u:min(.215vw,.12vh)}.eyebrow i,.sub i{width:calc(var(--h)*36)}.sub{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 3D, presente e entradas */
+#scene{pointer-events:auto;touch-action:none;animation:none;cursor:grab}
+#fx{mix-blend-mode:screen;animation:none}
+header{pointer-events:none}
+main button{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 3.5vh);translate:-50% 0}
+h1{animation:none}h1 span{display:inline-block}
+.eyebrow,h1 span,.sub,main button{opacity:0;animation:none}
+.show .eyebrow{animation:track 1.4s 1.2s both}
+.show i{animation:line 1.2s 2s both}
+.show h1 span{animation:letter 1.1s calc(1.8s + var(--i)*.09s) cubic-bezier(.2,1.3,.35,1) both}
+.show .sub{animation:soft 1.6s 3s both}
+.show main button{animation:rise .9s 3.6s both}
+@keyframes track{from{opacity:0;letter-spacing:.5em}to{opacity:1}}
+@keyframes letter{from{opacity:0;translate:0 .5em;scale:1.7;filter:blur(12px)}to{opacity:1}}
+@keyframes soft{from{opacity:0;translate:0 10px;filter:blur(8px)}to{opacity:1}}
+@keyframes rise{from{opacity:0;scale:.7}to{opacity:1}}
+@keyframes line{from{scale:0 1}}
+#welcome{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#0a192f,#000 75%);transition:opacity .9s,visibility 0s}
+#welcome.hide{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+.gift-float{animation:float 3s ease-in-out infinite}
+.gift{font-size:100px;line-height:1;background:none;border:0;cursor:pointer;filter:drop-shadow(0 0 22px #ffd70080);transition:transform .35s cubic-bezier(.175,.885,.32,1.275)}
+.gift:hover{transform:scale(1.1)}.gift:active{transform:scale(.94)}
+.tap-text{margin-top:22px;color:#fff;font-size:20px;letter-spacing:.18em;animation:pulse 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px)}}
+@keyframes pulse{0%,100%{opacity:.8}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.eyebrow,h1 span,.sub,main button{opacity:1}}

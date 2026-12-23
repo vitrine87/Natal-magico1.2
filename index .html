@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feliz Natal — Uma experiência de Natal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <header>
+
+    <h1>FELIZ NATAL</h1>
+    <p class="sub"><i></i><span>Que a magia desta noite ilumine novos começos.</span><i></i></p>
+  </header>
+  <button id="magic" type="button"><b aria-hidden="true">✦</b> ACENDER A MAGIA</button>
+</main>
+<div id="welcome">
+  <div class="gift-float"><button class="gift" id="gift" type="button" aria-label="Abrir o presente">🎁</button></div>
+  <p class="tap-text">Toque para descobrir ✨</p>
+</div>
+<script src="three.min.js"></script>
+<script src="scene3d.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
